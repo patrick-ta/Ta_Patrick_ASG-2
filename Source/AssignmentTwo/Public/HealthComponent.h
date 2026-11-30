@@ -5,6 +5,7 @@
 #include "HealthComponent.generated.h"
 
 class UPaperFlipbookComponent;
+class USoundBase;
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class ASSIGNMENTTWO_API UHealthComponent : public UActorComponent
@@ -36,6 +37,9 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
 	float FlickerInterval = 0.1f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+	TObjectPtr<USoundBase> HurtSound;
 
 private:
 	void SetTint(bool bTinted);

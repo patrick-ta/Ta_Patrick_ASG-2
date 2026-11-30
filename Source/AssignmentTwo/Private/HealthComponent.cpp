@@ -3,7 +3,9 @@
 #include "AsgTwoGameMode.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
+#include "Kismet/GameplayStatics.h"
 #include "PaperFlipbookComponent.h"
+#include "Sound/SoundBase.h"
 
 UHealthComponent::UHealthComponent()
 {
@@ -54,6 +56,11 @@ void UHealthComponent::ApplyDamage(int32 Amount)
 	}
 
 	CurrentHealth = FMath::Max(0, CurrentHealth - Amount);
+
+	if (HurtSound)
+	{
+		UGameplayStatics::PlaySound2D(this, HurtSound);
+	}
 
 	if (CurrentHealth <= 0)
 	{
