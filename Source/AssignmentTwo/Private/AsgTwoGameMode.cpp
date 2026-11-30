@@ -3,6 +3,7 @@
 #include "Blueprint/UserWidget.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
 
 AAsgTwoGameMode::AAsgTwoGameMode()
 {
@@ -11,6 +12,8 @@ AAsgTwoGameMode::AAsgTwoGameMode()
 void AAsgTwoGameMode::BeginPlay()
 {
 	Super::BeginPlay();
+
+	UKismetSystemLibrary::ExecuteConsoleCommand(this, TEXT("viewmode unlit"));
 
 	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
 	if (PC)
