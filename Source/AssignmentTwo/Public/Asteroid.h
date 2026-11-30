@@ -7,6 +7,7 @@
 class USphereComponent;
 class UPaperFlipbookComponent;
 class UScreenWrapComponent;
+class USoundBase;
 
 UENUM(BlueprintType)
 enum class EAsteroidSize : uint8
@@ -69,6 +70,9 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Asteroid")
 	int32 SmallPoints = 100;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Asteroid")
+	TObjectPtr<USoundBase> DestroySound;
 
 private:
 	UFUNCTION()

@@ -5,6 +5,8 @@
 #include "Engine/World.h"
 #include "AsgTwoGameMode.h"
 #include "HealthComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
 #include "PlayerCharacter.h"
 #include "ScreenWrapComponent.h"
 
@@ -97,6 +99,11 @@ void AAsteroid::OnOverlap(UPrimitiveComponent* OverlappedComponent, AActor* Othe
 	if (AAsgTwoGameMode* GameMode = GetWorld()->GetAuthGameMode<AAsgTwoGameMode>())
 	{
 		GameMode->AddScore(Points);
+	}
+
+	if (DestroySound)
+	{
+		UGameplayStatics::PlaySound2D(this, DestroySound);
 	}
 
 	OtherActor->Destroy();

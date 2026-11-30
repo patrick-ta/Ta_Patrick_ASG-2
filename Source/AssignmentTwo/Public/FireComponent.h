@@ -4,6 +4,8 @@
 #include "Components/ActorComponent.h"
 #include "FireComponent.generated.h"
 
+class USoundBase;
+
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class ASSIGNMENTTWO_API UFireComponent : public UActorComponent
 {
@@ -23,6 +25,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
 	float MuzzleOffset = 50.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
+	TObjectPtr<USoundBase> FireSound;
 
 private:
 	float LastFireTime = -1000.f;

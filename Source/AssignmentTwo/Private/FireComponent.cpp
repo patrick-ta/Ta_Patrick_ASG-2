@@ -3,6 +3,8 @@
 #include "GameFramework/Actor.h"
 #include "GameFramework/Pawn.h"
 #include "Engine/World.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
 
 UFireComponent::UFireComponent()
 {
@@ -34,5 +36,11 @@ bool UFireComponent::Fire()
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
 	World->SpawnActor<AActor>(ProjectileClass, SpawnLocation, SpawnRotation, Params);
+
+	if (FireSound)
+	{
+		UGameplayStatics::PlaySound2D(this, FireSound);
+	}
+
 	return true;
 }
