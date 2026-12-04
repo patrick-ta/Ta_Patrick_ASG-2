@@ -5,6 +5,7 @@
 #include "TitleWidget.generated.h"
 
 class UButton;
+class UTextBlock;
 class UWorld;
 
 UCLASS()
@@ -20,6 +21,9 @@ protected:
 
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UButton> QuitButton;
+
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> HighScoreText;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Title")
 	TSoftObjectPtr<UWorld> GameLevel;

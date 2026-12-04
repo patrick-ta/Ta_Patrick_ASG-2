@@ -1,5 +1,6 @@
 #include "HealthWidget.h"
 
+#include "AsgTwoGameInstance.h"
 #include "AsgTwoGameMode.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
@@ -31,16 +32,30 @@ void UHealthWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 		}
 	}
 
-	if (ScoreText)
+	int32 Score = 0;
+	if (const AAsgTwoGameMode* GameMode = GetWorld()->GetAuthGameMode<AAsgTwoGameMode>())
 	{
-		if (const AAsgTwoGameMode* GameMode = GetWorld()->GetAuthGameMode<AAsgTwoGameMode>())
+		Score = GameMode->GetScore();
+	}
+
+	if (ScoreText && Score != DisplayedScore)
+	{
+		DisplayedScore = Score;
+		ScoreText->SetText(FText::FromString(FString::Printf(TEXT("SCORE: %d"), Score)));
+	}
+
+	if (HighScoreText)
+	{
+		int32 HighScore = Score;
+		if (const UAsgTwoGameInstance* GameInstance = GetWorld()->GetGameInstance<UAsgTwoGameInstance>())
 		{
-			const int32 Score = GameMode->GetScore();
-			if (Score != DisplayedScore)
-			{
-				DisplayedScore = Score;
-				ScoreText->SetText(FText::FromString(FString::Printf(TEXT("SCORE: %d"), Score)));
-			}
+			HighScore = FMath::Max(HighScore, GameInstance->GetHighScore());
+		}
+
+		if (HighScore != DisplayedHighScore)
+		{
+			DisplayedHighScore = HighScore;
+			HighScoreText->SetText(FText::FromString(FString::Printf(TEXT("HIGH SCORE: %d"), HighScore)));
 		}
 	}
 }

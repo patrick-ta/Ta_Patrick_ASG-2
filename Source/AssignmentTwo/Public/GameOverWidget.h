@@ -22,6 +22,9 @@ protected:
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> ScoreText;
 
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> HighScoreText;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "GameOver")
 	TSoftObjectPtr<UWorld> TitleLevel;
 

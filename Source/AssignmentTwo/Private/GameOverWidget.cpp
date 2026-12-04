@@ -1,5 +1,6 @@
 #include "GameOverWidget.h"
 
+#include "AsgTwoGameInstance.h"
 #include "AsgTwoGameMode.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
@@ -17,6 +18,14 @@ void UGameOverWidget::NativeConstruct()
 		if (const AAsgTwoGameMode* GameMode = GetWorld()->GetAuthGameMode<AAsgTwoGameMode>())
 		{
 			ScoreText->SetText(FText::FromString(FString::Printf(TEXT("FINAL SCORE: %d"), GameMode->GetScore())));
+		}
+	}
+
+	if (HighScoreText)
+	{
+		if (const UAsgTwoGameInstance* GameInstance = GetWorld()->GetGameInstance<UAsgTwoGameInstance>())
+		{
+			HighScoreText->SetText(FText::FromString(FString::Printf(TEXT("HIGH SCORE: %d"), GameInstance->GetHighScore())));
 		}
 	}
 }

@@ -22,10 +22,14 @@ protected:
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UTextBlock> ScoreText;
 
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> HighScoreText;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
 	TArray<TObjectPtr<UTexture2D>> HealthTextures;
 
 private:
 	int32 DisplayedHealth = -1;
 	int32 DisplayedScore = -1;
+	int32 DisplayedHighScore = -1;
 };

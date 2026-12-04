@@ -1,5 +1,6 @@
 #include "AsgTwoGameMode.h"
 
+#include "AsgTwoGameInstance.h"
 #include "Blueprint/UserWidget.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
@@ -45,11 +46,21 @@ int32 AAsgTwoGameMode::GetScore() const
 
 void AAsgTwoGameMode::GameOver()
 {
-	if (bGameOver || !GameOverWidgetClass)
+	if (bGameOver)
 	{
 		return;
 	}
 	bGameOver = true;
+
+	if (UAsgTwoGameInstance* GameInstance = GetGameInstance<UAsgTwoGameInstance>())
+	{
+		GameInstance->SubmitScore(Score);
+	}
+
+	if (!GameOverWidgetClass)
+	{
+		return;
+	}
 
 	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
 	if (!PC)
