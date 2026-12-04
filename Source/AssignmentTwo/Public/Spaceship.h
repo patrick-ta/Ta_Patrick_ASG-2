@@ -6,6 +6,7 @@
 
 class USphereComponent;
 class UPaperFlipbookComponent;
+class UScreenWrapComponent;
 class ASpaceshipProjectile;
 class USoundBase;
 
@@ -28,6 +29,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UPaperFlipbookComponent> Flipbook;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	TObjectPtr<UScreenWrapComponent> ScreenWrap;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spaceship")
 	TSubclassOf<ASpaceshipProjectile> ProjectileClass;
 
@@ -35,10 +39,7 @@ protected:
 	float Speed = 200.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spaceship")
-	float VerticalSpeed = 120.f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spaceship")
-	float DirectionChangeInterval = 1.5f;
+	float MaxAngleDegrees = 45.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spaceship")
 	float FireInterval = 1.5f;
@@ -48,9 +49,6 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spaceship")
 	float MuzzleOffset = 40.f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spaceship")
-	float ExitMargin = 100.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spaceship")
 	int32 Points = 200;
@@ -68,12 +66,8 @@ private:
 	void Shoot();
 	void UpdateAim();
 
-	FVector2D BoundsMin = FVector2D::ZeroVector;
-	FVector2D BoundsMax = FVector2D::ZeroVector;
+	FVector MoveDirection = FVector(1.f, 0.f, 0.f);
 	FVector AimDirection = FVector(1.f, 0.f, 0.f);
-	float HorizontalDirection = 1.f;
-	int32 VerticalDirection = 0;
-	float DirectionTimer = 0.f;
 	float FireTimer = 0.f;
 	bool bHit = false;
 };

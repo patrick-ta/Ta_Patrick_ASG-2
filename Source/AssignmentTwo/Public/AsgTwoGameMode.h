@@ -37,7 +37,7 @@ protected:
 	TSubclassOf<ASpaceship> SpaceshipClass;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spaceship")
-	int32 SpaceshipScoreInterval = 1000;
+	int32 SpaceshipScoreInterval = 1500;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spaceship")
 	float SpaceshipPlaneY = 0.f;

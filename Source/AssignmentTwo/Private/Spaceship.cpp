@@ -26,6 +26,8 @@ ASpaceship::ASpaceship()
 	Flipbook->SetupAttachment(Collision);
 	Flipbook->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Flipbook->SetRelativeLocation(FVector(0.f, -3.f, 0.f));
+
+	ScreenWrap = CreateDefaultSubobject<UScreenWrapComponent>(TEXT("ScreenWrap"));
 }
 
 void ASpaceship::BeginPlay()
@@ -34,14 +36,18 @@ void ASpaceship::BeginPlay()
 
 	Collision->OnComponentBeginOverlap.AddDynamic(this, &ASpaceship::OnOverlap);
 
+	FVector2D BoundsMin;
+	FVector2D BoundsMax;
 	if (!UScreenWrapComponent::GetViewBounds(this, GetActorLocation().Y, BoundsMin, BoundsMax))
 	{
 		Destroy();
 		return;
 	}
 
-	HorizontalDirection = GetActorLocation().X < (BoundsMin.X + BoundsMax.X) * 0.5f ? 1.f : -1.f;
-	DirectionTimer = DirectionChangeInterval;
+	const float HorizontalSign = GetActorLocation().X < (BoundsMin.X + BoundsMax.X) * 0.5f ? 1.f : -1.f;
+	const float Angle = FMath::DegreesToRadians(FMath::FRandRange(-MaxAngleDegrees, MaxAngleDegrees));
+	MoveDirection = FVector(HorizontalSign * FMath::Cos(Angle), 0.f, FMath::Sin(Angle));
+
 	FireTimer = FireInterval;
 }
 
@@ -49,17 +55,7 @@ void ASpaceship::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	DirectionTimer -= DeltaTime;
-	if (DirectionTimer <= 0.f)
-	{
-		DirectionTimer = DirectionChangeInterval;
-		VerticalDirection = FMath::RandRange(-1, 1);
-	}
-
-	FVector Location = GetActorLocation();
-	Location.X += HorizontalDirection * Speed * DeltaTime;
-	Location.Z += VerticalDirection * VerticalSpeed * DeltaTime;
-	Location.Z = FMath::Clamp(Location.Z, BoundsMin.Y, BoundsMax.Y);
+	const FVector Location = GetActorLocation() + MoveDirection * Speed * DeltaTime;
 	SetActorLocation(Location);
 
 	UpdateAim();
@@ -69,11 +65,6 @@ void ASpaceship::Tick(float DeltaTime)
 	{
 		FireTimer = FireInterval;
 		Shoot();
-	}
-
-	if ((HorizontalDirection > 0.f && Location.X > BoundsMax.X + ExitMargin) || (HorizontalDirection < 0.f && Location.X < BoundsMin.X - ExitMargin))
-	{
-		Destroy();
 	}
 }
 
@@ -106,7 +97,7 @@ void ASpaceship::Shoot()
 
 void ASpaceship::UpdateAim()
 {
-	AimDirection = FVector(HorizontalDirection, 0.f, 0.f);
+	AimDirection = MoveDirection;
 
 	if (const APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0))
 	{
